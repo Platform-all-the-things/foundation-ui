@@ -3,9 +3,9 @@ import { Badge, Button, Callout, THEMES } from "../src";
 import { DocFrame } from "./DocFrame";
 
 const SWATCHES = [
-  { name: "Brand Primary", cssVar: "--fui-brand-primary" },
-  { name: "Brand Accent", cssVar: "--fui-brand-accent" },
-  { name: "Brand Tint", cssVar: "--fui-brand-tint" },
+  { name: "Primary", cssVar: "--fui-brand-primary" },
+  { name: "Accent", cssVar: "--fui-brand-accent" },
+  { name: "Primary Tint", cssVar: "--fui-brand-tint" },
   { name: "Canvas", cssVar: "--fui-surface-canvas" },
   { name: "Card Surface", cssVar: "--fui-surface-card" },
   { name: "Selected Row", cssVar: "--fui-surface-selected" },
@@ -17,9 +17,9 @@ const SWATCHES = [
 export const SideBySideThemes: Story = () => (
   <DocFrame
     category="Foundation / Multi-Tenant Theming"
-    title="bpAlike vs shellAlike Brand Themes"
-    lead="Same immutable component code and container image — switched at runtime via data-theme. Brand primaries and accent bars shift per operator while safety status contrast stays locked to WCAG AA."
-    tag="2 Energy Themes"
+    title="themeA vs themeB"
+    lead="Same immutable component code and container image — switched at runtime via data-theme. Primary accents shift per deployment while safety status contrast stays locked to WCAG AA."
+    tag="2 Themes"
   >
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))", gap: 20 }}>
       {THEMES.map((theme) => (
@@ -88,7 +88,7 @@ export const SideBySideThemes: Story = () => (
               <Button variant="reject" size="sm">Reject</Button>
             </div>
 
-            <Callout tone="warning" title="HSE & Credit Safety Guardrail">
+            <Callout tone="warning" title="Protected Safety Semantics">
               Destructive and approval semantics remain WCAG-AA contrasted under both themes.
             </Callout>
           </div>

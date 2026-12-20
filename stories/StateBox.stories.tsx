@@ -11,18 +11,18 @@ export const QueueStates: Story = () => (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 }}>
       <StateBox
         variant="loading"
-        title="Syncing terminal holds"
-        description="Retrieving open credit liftings from Hold Desk backend."
+        title="Syncing open holds"
+        description="Retrieving open credit holds from Hold Desk backend."
       />
       <StateBox
         variant="empty"
         title="All credit holds cleared"
-        description="No pending downstream liftings require human review at this stage."
+        description="No pending orders require human review at this stage."
       />
       <StateBox
         variant="error"
         title="ERP gateway unavailable"
-        description="HTTP 502: Upstream terminal ERP did not respond within timeout."
+        description="HTTP 502: Upstream ERP service did not respond within timeout."
         actions={
           <>
             <Button variant="primary" size="sm">Retry</Button>

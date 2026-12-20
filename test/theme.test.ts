@@ -9,28 +9,28 @@ import {
 } from "../src/theme";
 
 describe("theme helpers", () => {
-  it("exposes bpAlike and shellAlike themes with bpAlike default", () => {
-    expect(DEFAULT_THEME).toBe("bpAlike");
-    expect(THEMES.map((item) => item.id)).toEqual(["bpAlike", "shellAlike"]);
+  it("exposes themeA and themeB with themeA default", () => {
+    expect(DEFAULT_THEME).toBe("themeA");
+    expect(THEMES.map((item) => item.id)).toEqual(["themeA", "themeB"]);
   });
 
   it("normalizes unknown or mixed-case theme names safely", () => {
-    expect(isThemeId("bpAlike")).toBe(true);
-    expect(isThemeId("SHELLALIKE")).toBe(true);
+    expect(isThemeId("themeA")).toBe(true);
+    expect(isThemeId("THEMEB")).toBe(true);
     expect(isThemeId("unknown")).toBe(false);
 
-    expect(normalizeTheme("  shellalike ")).toBe("shellAlike");
-    expect(normalizeTheme("invalid")).toBe("bpAlike");
-    expect(normalizeTheme(undefined, "shellAlike")).toBe("shellAlike");
+    expect(normalizeTheme("  themeb ")).toBe("themeB");
+    expect(normalizeTheme("invalid")).toBe("themeA");
+    expect(normalizeTheme(undefined, "themeB")).toBe("themeB");
   });
 
   it("applies resolved data-theme and data-density attributes to target element", () => {
     const el = document.createElement("div");
-    expect(applyTheme("shellAlike", el)).toBe("shellAlike");
-    expect(el.dataset.theme).toBe("shellAlike");
+    expect(applyTheme("themeB", el)).toBe("themeB");
+    expect(el.dataset.theme).toBe("themeB");
 
-    expect(applyTheme("not-a-theme", el)).toBe("bpAlike");
-    expect(el.dataset.theme).toBe("bpAlike");
+    expect(applyTheme("not-a-theme", el)).toBe("themeA");
+    expect(el.dataset.theme).toBe("themeA");
 
     expect(applyDensity("compact", el)).toBe("compact");
     expect(el.dataset.density).toBe("compact");

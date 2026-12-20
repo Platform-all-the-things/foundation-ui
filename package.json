@@ -12,8 +12,8 @@
       "import": "./dist/index.js"
     },
     "./styles.css": "./dist/styles.css",
-    "./themes/bpAlike.css": "./dist/themes/bpAlike.css",
-    "./themes/shellAlike.css": "./dist/themes/shellAlike.css"
+    "./themes/themeA.css": "./dist/themes/themeA.css",
+    "./themes/themeB.css": "./dist/themes/themeB.css"
   },
   "files": [
     "dist"

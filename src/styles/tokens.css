@@ -45,7 +45,7 @@
   outline-offset: 2px;
 }
 
-/* App Header with signature energy brand rail */
+/* App Header with top accent rail */
 .fui-header {
   position: relative;
   background: var(--fui-surface-header);

@@ -6,15 +6,15 @@ export const ActionHierarchy: Story = () => (
   <DocFrame
     category="Components / Actions"
     title="Button"
-    lead="Clear operational action hierarchy separating primary brand actions from protected governance decisions (Approve / Reject)."
+    lead="Clear operational action hierarchy separating primary actions from protected governance decisions (Approve / Reject)."
   >
     <div className="fui-doc-card">
       <h3 className="fui-doc-card-title">Variants</h3>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
         <Button variant="primary">Request Credit Check</Button>
         <Button variant="secondary">Export Audit Log</Button>
-        <Button variant="ghost">View Berth Window</Button>
-        <Button variant="approve">Approve &amp; Release Lifting</Button>
+        <Button variant="ghost">View Order Details</Button>
+        <Button variant="approve">Approve &amp; Release Hold</Button>
         <Button variant="reject">Reject Recommendation</Button>
       </div>
     </div>

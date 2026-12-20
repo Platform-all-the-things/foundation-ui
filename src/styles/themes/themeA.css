@@ -1,6 +1,6 @@
-/* bpAlike theme: Energy Emerald & Solar Gold — precision Oil & Gas operational palette. */
+/* themeA: Emerald & Gold operational palette (default fallback). */
 :root,
-[data-theme="bpAlike"] {
+[data-theme="themeA"] {
   --fui-surface-canvas: #f2f5f3;
   --fui-surface-card: #ffffff;
   --fui-surface-subtle: #f7faf8;

@@ -5,9 +5,9 @@ import { DocFrame } from "./DocFrame";
 
 const STAGE_ITEMS = [
   { id: "credit", label: "Credit Exposure", count: 5 },
-  { id: "pricing", label: "Platts Pricing", count: 2 },
-  { id: "supply", label: "Terminal Supply", count: 3 },
-  { id: "compliance", label: "Trade Sanctions", count: 0 },
+  { id: "pricing", label: "Pricing Review", count: 2 },
+  { id: "fulfillment", label: "Fulfillment", count: 3 },
+  { id: "compliance", label: "Compliance", count: 0 },
 ];
 
 export const OperationalStages: Story = () => {

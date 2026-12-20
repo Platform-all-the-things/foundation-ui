@@ -1,5 +1,5 @@
-/* shellAlike theme: Signal Crimson & Pecten Gold — bold downstream Oil & Gas operational palette. */
-[data-theme="shellAlike"] {
+/* themeB: Crimson & Gold operational palette. */
+[data-theme="themeB"] {
   --fui-surface-canvas: #f7f5f2;
   --fui-surface-card: #ffffff;
   --fui-surface-subtle: #fbf9f6;
@@ -25,7 +25,7 @@
   --fui-brand-text: #713f12;
   --fui-focus-ring: #c8102e;
 
-  /* Protected WCAG-AA semantic safety tokens, clearly separated from brand crimson */
+  /* Protected WCAG-AA semantic safety tokens, clearly separated from primary crimson */
   --fui-status-approve-bg: #047857;
   --fui-status-approve-hover: #065f46;
   --fui-status-approve-tint: #ecfdf5;

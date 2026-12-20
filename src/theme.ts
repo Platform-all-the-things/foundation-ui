@@ -1,4 +1,4 @@
-export type ThemeId = "bpAlike" | "shellAlike";
+export type ThemeId = "themeA" | "themeB";
 export type DensityId = "comfortable" | "compact";
 
 export interface ThemeDefinition {
@@ -10,25 +10,25 @@ export interface ThemeDefinition {
   swatchAccent: string;
 }
 
-export const DEFAULT_THEME: ThemeId = "bpAlike";
+export const DEFAULT_THEME: ThemeId = "themeA";
 export const DEFAULT_DENSITY: DensityId = "comfortable";
 
 export const THEMES: readonly ThemeDefinition[] = [
   {
-    id: "bpAlike",
-    label: "bpAlike",
-    tagline: "Energy Emerald & Helios Gold",
+    id: "themeA",
+    label: "themeA",
+    tagline: "Emerald & Gold",
     description:
-      "High-precision operational workspace anchored in deep energy emerald with solar gold accents and cool technical surfaces.",
+      "Operational workspace anchored in deep emerald primary actions with warm gold accents and cool neutral surfaces.",
     swatchPrimary: "#007a33",
     swatchAccent: "#eab308",
   },
   {
-    id: "shellAlike",
-    label: "shellAlike",
-    tagline: "Signal Crimson & Pecten Gold",
+    id: "themeB",
+    label: "themeB",
+    tagline: "Crimson & Gold",
     description:
-      "Bold downstream industrial workspace anchored in signal crimson with golden highlights and warm mineral surfaces.",
+      "Operational workspace anchored in deep crimson primary actions with warm gold highlights and warm neutral surfaces.",
     swatchPrimary: "#c8102e",
     swatchAccent: "#f5c400",
   },

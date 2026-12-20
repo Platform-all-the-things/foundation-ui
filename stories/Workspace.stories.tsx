@@ -13,58 +13,58 @@ import {
 } from "../src";
 import { DocFrame } from "./DocFrame";
 
-interface LiftingHold {
+interface OrderHold {
   id: string;
   orderId: string;
-  counterparty: string;
-  terminal: string;
+  customer: string;
+  hub: string;
   product: string;
-  volumeMt: string;
+  units: string;
   valueUsd: string;
   verdict: "release" | "keep_hold" | "escalate";
   rationale: string;
   confidence: string;
 }
 
-const LIFTING_HOLDS: LiftingHold[] = [
+const ORDER_HOLDS: OrderHold[] = [
   {
-    id: "H-4101",
-    orderId: "LFT-88210",
-    counterparty: "Northwind Marine Bunkers",
-    terminal: "Rotterdam Europort",
-    product: "VLSFO 0.5% Marine Fuel",
-    volumeMt: "1,450 MT",
-    valueUsd: "$842,000",
+    id: "H-2001",
+    orderId: "SO-5001",
+    customer: "Northwind Fabrication",
+    hub: "Hub West",
+    product: "Alloy Valve Kit",
+    units: "145 units",
+    valueUsd: "$30,000",
     verdict: "release",
     rationale:
-      "Letter of credit LC-9921 covers 100% of cargo value; zero overdue invoices and projected exposure remains within facility ceiling.",
+      "No overdue balance and projected exposure ($214,000) remains within the $250,000 credit limit.",
+    confidence: "92%",
+  },
+  {
+    id: "H-2002",
+    orderId: "SO-5002",
+    customer: "Tailspin Components",
+    hub: "Hub Central",
+    product: "Industrial Seal Pack",
+    units: "80 units",
+    valueUsd: "$18,000",
+    verdict: "keep_hold",
+    rationale:
+      "Customer has 2 overdue invoices totalling $87,500 (risk tier D). Keep the hold until payment is received.",
     confidence: "94%",
   },
   {
-    id: "H-4102",
-    orderId: "LFT-88214",
-    counterparty: "Contoso Offshore Logistics",
-    terminal: "Jurong Island Jetty 4",
-    product: "Marine Gasoil (MGO)",
-    volumeMt: "620 MT",
-    valueUsd: "$496,000",
-    verdict: "keep_hold",
-    rationale:
-      "Two settled invoices are 18 days overdue ($214,000) and counterparty risk tier is D. Hold terminal gantry clearance until wire settlement.",
-    confidence: "96%",
-  },
-  {
-    id: "H-4103",
-    orderId: "LFT-88219",
-    counterparty: "Fabrikam Aviation Fuels",
-    terminal: "Houston Ship Channel",
-    product: "Jet A-1 Aviation",
-    volumeMt: "2,100 MT",
-    valueUsd: "$1,680,000",
+    id: "H-2003",
+    orderId: "SO-5003",
+    customer: "Woodgrove Hydraulics",
+    hub: "Hub North",
+    product: "Control Manifold",
+    units: "36 units",
+    valueUsd: "$9,000",
     verdict: "escalate",
     rationale:
-      "No overdue balance, but seasonal lifting pushes total exposure $180,000 above standing credit line. Escalate to Regional Credit Officer.",
-    confidence: "87%",
+      "No overdue balance, but projected exposure ($57,000) exceeds the $50,000 credit limit. Escalate to a credit manager.",
+    confidence: "86%",
   },
 ];
 
@@ -74,26 +74,26 @@ const VERDICT_META = {
   escalate: { label: "Recommend Escalate", tone: "warning" as const },
 };
 
-export const HoldDeskWorkspace: Story = () => {
+export const HoldDeskWireframe: Story = () => {
   const [stage, setStage] = useState("credit");
-  const [selectedId, setSelectedId] = useState(LIFTING_HOLDS[0].id);
+  const [selectedId, setSelectedId] = useState(ORDER_HOLDS[0].id);
   const [confirmOpen, setConfirmOpen] = useState(false);
 
-  const selected = LIFTING_HOLDS.find((item) => item.id === selectedId) ?? LIFTING_HOLDS[0];
+  const selected = ORDER_HOLDS.find((item) => item.id === selectedId) ?? ORDER_HOLDS[0];
   const verdict = VERDICT_META[selected.verdict];
 
   return (
     <DocFrame
-      category="Templates / Downstream Operations"
-      title="Downstream Credit & Terminal Hold Desk"
-      lead="Full product template composed exclusively from foundation-ui primitives. Toggle bpAlike and shellAlike (or Comfortable / Compact density) in the toolbar above."
+      category="Templates / Order-to-Cash"
+      title="Hold Desk wireframe"
+      lead="Full product wireframe composed exclusively from foundation-ui primitives. Toggle themeA and themeB (or Comfortable / Compact density) in the toolbar above."
       tag="Governed Human-in-the-Loop"
     >
       <div className="fui-surface" style={{ overflow: "hidden" }}>
         <AppHeader
           mark="HD"
-          title="Downstream Hold Desk"
-          subtitle="Governed order-to-cash & terminal lifting clearance · Human approval required"
+          title="Hold Desk"
+          subtitle="Governed order-to-cash hold review · Human approval required"
           leftSlot={<Badge tone="brand" size="md" dot>Credit Stage</Badge>}
           rightSlot={
             <>
@@ -111,9 +111,9 @@ export const HoldDeskWorkspace: Story = () => {
             onChange={setStage}
             items={[
               { id: "credit", label: "Credit Exposure", count: 3 },
-              { id: "pricing", label: "Platts Pricing", count: 2 },
-              { id: "supply", label: "Terminal Supply", count: 1 },
-              { id: "compliance", label: "Trade Sanctions", count: 0 },
+              { id: "pricing", label: "Pricing Review", count: 2 },
+              { id: "fulfillment", label: "Fulfillment", count: 1 },
+              { id: "compliance", label: "Compliance", count: 0 },
             ]}
           />
         </div>
@@ -122,24 +122,24 @@ export const HoldDeskWorkspace: Story = () => {
           <FactGrid
             items={[
               {
-                label: "Blocked Cargo Value",
-                value: "$3,018,000",
-                sublabel: "Across 3 open terminal liftings",
+                label: "Blocked Order Value",
+                value: "$57,000",
+                sublabel: "Across 3 open credit holds",
                 badge: { label: "3 Holds", tone: "brand" },
                 mono: true,
                 emphasis: true,
               },
               {
-                label: "Total Volume Held",
-                value: "4,170 MT",
-                sublabel: "VLSFO, MGO & Jet A-1",
+                label: "Units Held",
+                value: "261 units",
+                sublabel: "3 fictional order lines",
                 mono: true,
                 emphasis: true,
               },
               {
-                label: "Oldest Laycan Risk",
+                label: "Oldest Open Hold",
                 value: "14h 20m",
-                sublabel: "Rotterdam Europort berth window",
+                sublabel: "Hub West dispatch queue",
                 badge: { label: "SLA Watch", tone: "warning" },
                 mono: true,
                 emphasis: true,
@@ -154,18 +154,18 @@ export const HoldDeskWorkspace: Story = () => {
           />
 
           <DataTable
-            caption="Blocked downstream fuel lifting holds"
-            rows={LIFTING_HOLDS}
+            caption="Blocked order holds"
+            rows={ORDER_HOLDS}
             rowKey={(row) => row.id}
             selectedKey={selected.id}
             onSelectRow={(row) => setSelectedId(row.id)}
             columns={[
-              { key: "order", header: "Lifting / Hold", mono: true, render: (r) => `${r.orderId} · ${r.id}` },
-              { key: "counterparty", header: "Counterparty", render: (r) => <strong>{r.counterparty}</strong> },
-              { key: "terminal", header: "Terminal", render: (r) => r.terminal },
-              { key: "product", header: "Grade", render: (r) => r.product },
-              { key: "volume", header: "Volume", align: "right", mono: true, render: (r) => r.volumeMt },
-              { key: "value", header: "Cargo Value", align: "right", mono: true, render: (r) => <strong>{r.valueUsd}</strong> },
+              { key: "order", header: "Order / Hold", mono: true, render: (r) => `${r.orderId} · ${r.id}` },
+              { key: "customer", header: "Customer", render: (r) => <strong>{r.customer}</strong> },
+              { key: "hub", header: "Hub", render: (r) => r.hub },
+              { key: "product", header: "Item", render: (r) => r.product },
+              { key: "units", header: "Quantity", align: "right", mono: true, render: (r) => r.units },
+              { key: "value", header: "Order Value", align: "right", mono: true, render: (r) => <strong>{r.valueUsd}</strong> },
               {
                 key: "verdict",
                 header: "Agent Verdict",
@@ -190,9 +190,9 @@ export const HoldDeskWorkspace: Story = () => {
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                 <div>
                   <div className="fui-mono" style={{ fontSize: 12, color: "var(--fui-text-muted)" }}>
-                    {selected.id} · {selected.orderId} · {selected.terminal}
+                    {selected.id} · {selected.orderId} · {selected.hub}
                   </div>
-                  <h3 style={{ margin: "2px 0 0", fontSize: 17 }}>{selected.counterparty}</h3>
+                  <h3 style={{ margin: "2px 0 0", fontSize: 17 }}>{selected.customer}</h3>
                 </div>
                 <Badge tone={verdict.tone} size="md" dot>
                   {verdict.label} · {selected.confidence}
@@ -209,7 +209,7 @@ export const HoldDeskWorkspace: Story = () => {
 
               <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
                 <Button variant="approve" onClick={() => setConfirmOpen(true)}>
-                  Approve &amp; Release Lifting
+                  Approve &amp; Release Hold
                 </Button>
                 <Button variant="reject">Reject Recommendation</Button>
                 <Button variant="secondary">Re-run Credit Check</Button>
@@ -217,7 +217,7 @@ export const HoldDeskWorkspace: Story = () => {
             </div>
 
             <div className="fui-doc-card">
-              <h3 className="fui-doc-card-title">Lifting Audit Trail</h3>
+              <h3 className="fui-doc-card-title">Hold Audit Trail</h3>
               <AuditTimeline
                 items={[
                   {
@@ -236,7 +236,7 @@ export const HoldDeskWorkspace: Story = () => {
                     subject: selected.orderId,
                     timestamp: "Dec 19, 2026 · 13:55 UTC",
                     timestampIso: "2026-12-19T13:55:00Z",
-                    detail: `ERP credit exposure gate triggered for ${selected.volumeMt} (${selected.valueUsd}).`,
+                    detail: `ERP credit limit check paused order release for ${selected.units} (${selected.valueUsd}).`,
                   },
                 ]}
               />
@@ -247,7 +247,7 @@ export const HoldDeskWorkspace: Story = () => {
 
       <Dialog
         open={confirmOpen}
-        title="Confirm Terminal Lifting Release"
+        title="Confirm Hold Release Approval"
         description="Confirming transmits a binding release instruction to the ERP under your named identity."
         onClose={() => setConfirmOpen(false)}
         footer={
@@ -256,7 +256,7 @@ export const HoldDeskWorkspace: Story = () => {
               Cancel
             </Button>
             <Button variant="approve" onClick={() => setConfirmOpen(false)}>
-              Confirm &amp; Release Lifting
+              Confirm &amp; Release Hold
             </Button>
           </>
         }
@@ -264,8 +264,8 @@ export const HoldDeskWorkspace: Story = () => {
         <FactGrid
           items={[
             { label: "Hold", value: selected.id, mono: true },
-            { label: "Cargo Value", value: selected.valueUsd, mono: true, emphasis: true },
-            { label: "Terminal", value: selected.terminal },
+            { label: "Order Value", value: selected.valueUsd, mono: true, emphasis: true },
+            { label: "Hub", value: selected.hub },
             { label: "Approver", value: "k.brennan", mono: true },
           ]}
         />

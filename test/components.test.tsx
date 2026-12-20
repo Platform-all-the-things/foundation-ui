@@ -19,14 +19,14 @@ describe("foundation-ui primitives", () => {
     render(
       <AppHeader
         mark="HD"
-        title="Downstream Hold Desk"
+        title="Hold Desk"
         subtitle="Human approval required"
         leftSlot={<Badge tone="brand" dot>Credit</Badge>}
         rightSlot={<span>Acting as k.brennan</span>}
       />,
     );
 
-    expect(screen.getByRole("heading", { level: 1, name: "Downstream Hold Desk" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Hold Desk" })).toBeInTheDocument();
     expect(screen.getByText("Credit")).toBeInTheDocument();
     expect(screen.getByText("Acting as k.brennan")).toBeInTheDocument();
   });
@@ -36,11 +36,11 @@ describe("foundation-ui primitives", () => {
     const onClick = vi.fn();
     const { rerender } = render(
       <Button variant="approve" onClick={onClick}>
-        Approve Lifting
+        Approve Hold
       </Button>,
     );
 
-    const btn = screen.getByRole("button", { name: "Approve Lifting" });
+    const btn = screen.getByRole("button", { name: "Approve Hold" });
     expect(btn).toHaveClass("fui-btn-approve");
     await user.click(btn);
     expect(onClick).toHaveBeenCalledTimes(1);
@@ -65,7 +65,7 @@ describe("foundation-ui primitives", () => {
 
     rerender(
       <Callout tone="success" title="Released">
-        Lifting cleared.
+        Hold cleared.
       </Callout>,
     );
     expect(screen.getByRole("status")).toHaveTextContent("Released");
@@ -78,10 +78,10 @@ describe("foundation-ui primitives", () => {
       <Dialog
         open
         title="Confirm Release"
-        description="This releases the terminal lifting in ERP."
+        description="This releases the hold in ERP."
         onClose={onClose}
       >
-        <p>Hold H-4101</p>
+        <p>Hold H-2001</p>
       </Dialog>,
     );
 
@@ -109,17 +109,17 @@ describe("foundation-ui primitives", () => {
           ]}
         />
         <DataTable
-          caption="Liftings"
+          caption="Order holds"
           rows={[
-            { id: "H-4101", terminal: "Rotterdam Europort" },
-            { id: "H-4102", terminal: "Jurong Island" },
+            { id: "H-2001", hub: "Hub West" },
+            { id: "H-2002", hub: "Hub Central" },
           ]}
           rowKey={(r) => r.id}
-          selectedKey="H-4101"
+          selectedKey="H-2001"
           onSelectRow={onSelectRow}
           columns={[
             { key: "id", header: "Hold", mono: true, render: (r) => r.id },
-            { key: "terminal", header: "Terminal", render: (r) => r.terminal },
+            { key: "hub", header: "Hub", render: (r) => r.hub },
           ]}
         />
       </div>,
@@ -128,8 +128,8 @@ describe("foundation-ui primitives", () => {
     await user.click(screen.getByRole("tab", { name: /Pricing/i }));
     expect(onTabChange).toHaveBeenCalledWith("pricing");
 
-    await user.click(screen.getByText("Jurong Island"));
-    expect(onSelectRow).toHaveBeenCalledWith({ id: "H-4102", terminal: "Jurong Island" });
+    await user.click(screen.getByText("Hub Central"));
+    expect(onSelectRow).toHaveBeenCalledWith({ id: "H-2002", hub: "Hub Central" });
   });
 
   it("renders FactGrid, StateBox, and interactive AuditTimeline", async () => {
@@ -140,9 +140,9 @@ describe("foundation-ui primitives", () => {
         <FactGrid
           items={[
             {
-              label: "Cargo Value",
-              value: "$842,000",
-              badge: { label: "LC Backed", tone: "success" },
+              label: "Order Value",
+              value: "$30,000",
+              badge: { label: "Within Limit", tone: "success" },
               mono: true,
             },
           ]}
@@ -155,7 +155,7 @@ describe("foundation-ui primitives", () => {
               id: "1",
               badgeLabel: "Recommended",
               badgeTone: "info",
-              subject: "H-4101",
+              subject: "H-2001",
               timestamp: "Dec 19, 2026",
               detail: "Agent recommended release",
             },
@@ -164,10 +164,10 @@ describe("foundation-ui primitives", () => {
       </div>,
     );
 
-    expect(screen.getByText("$842,000")).toBeInTheDocument();
-    expect(screen.getByText("LC Backed")).toBeInTheDocument();
+    expect(screen.getByText("$30,000")).toBeInTheDocument();
+    expect(screen.getByText("Within Limit")).toBeInTheDocument();
     expect(screen.getByRole("alert")).toHaveTextContent("Offline");
-    await user.click(screen.getByRole("button", { name: "H-4101" }));
-    expect(onSelect).toHaveBeenCalledWith("H-4101");
+    await user.click(screen.getByRole("button", { name: "H-2001" }));
+    expect(onSelect).toHaveBeenCalledWith("H-2001");
   });
 });

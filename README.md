@@ -1,21 +1,21 @@
 # foundation-ui
 
-Shared React + CSS design system, Oil & Gas multi-theme token layer, and Vite-native **Ladle** component catalog for `Platform-all-the-things` frontend applications. Owned by `platform-foundation` (profile `foundation`).
+Shared React + CSS design system, multi-theme token layer, and Vite-native **Ladle** component catalog for `Platform-all-the-things` frontend applications. Owned by `platform-foundation` (profile `foundation`).
 
 ## Themes
 
-Themes are switched at runtime via `data-theme` so downstream apps ship one immutable container image across operators and tenants:
+Themes are switched at runtime via `data-theme` so consumer apps ship one immutable container image across deployments:
 
 | Theme | Visual character | Runtime attribute |
 | --- | --- | --- |
-| `bpAlike` *(default)* | Energy emerald primary, solar gold accent bar, cool technical surfaces, crisp operational geometry | `data-theme="bpAlike"` |
-| `shellAlike` | Signal crimson primary, golden pecten accent bar, warm mineral surfaces, bold industrial poise | `data-theme="shellAlike"` |
+| `themeA` *(default)* | Emerald primary, warm gold top accent rail, cool neutral surfaces | `data-theme="themeA"` |
+| `themeB` | Crimson primary, warm gold top accent rail, warm neutral surfaces | `data-theme="themeB"` |
 
-Density modes (`comfortable` and `compact`) are supported via `data-density` for control-room and trading-desk tables. Semantic safety colors (approve, reject, warning, info) remain WCAG-AA contrasted and visually distinct from brand colors in every theme.
+Density modes (`comfortable` and `compact`) are supported via `data-density` for high-density operational tables. Semantic safety colors (approve, reject, warning, info) remain WCAG-AA contrasted and visually distinct from primary theme colors in every theme.
 
 ## Components
 
-- `AppHeader` — signature brand accent rail, mark, title, subtitle, and toolbar slots
+- `AppHeader` — top accent rail, mark, title, subtitle, and toolbar slots
 - `Tabs` — segmented pill and underline tabs with tabular counters
 - `DataTable` — high-density operational table with keyboard row selection and right-aligned tabular figures
 - `FactGrid` — KPI and operational metadata cards with optional status badges
@@ -39,7 +39,7 @@ npm run typecheck    # runs TypeScript strict checks
 npm run build        # emits ESM bundle, .d.ts declarations, and theme CSS into dist/
 ```
 
-The Ladle workbench bar provides live **bpAlike / shellAlike** theme switching and **Comfortable / Compact** density controls alongside Ladle's built-in `a11y` inspector.
+The Ladle workbench bar provides live **themeA / themeB** theme switching and **Comfortable / Compact** density controls alongside Ladle's built-in `a11y` inspector.
 
 ## Consuming in an application
 
@@ -49,7 +49,7 @@ Import the stylesheet and primitives, then apply runtime theme and density from 
 import "@platform-all-the-things/foundation-ui/styles.css";
 import { applyTheme, applyDensity, Button, DataTable } from "@platform-all-the-things/foundation-ui";
 
-// Driven by runtime /config.json (e.g. { "theme": "shellAlike" })
+// Driven by runtime /config.json (e.g. { "theme": "themeB" })
 applyTheme(config.theme);
 applyDensity("compact");
 ```

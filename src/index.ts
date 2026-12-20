@@ -1,5 +1,5 @@
-import "./styles/themes/bpAlike.css";
-import "./styles/themes/shellAlike.css";
+import "./styles/themes/themeA.css";
+import "./styles/themes/themeB.css";
 import "./styles/tokens.css";
 
 export {

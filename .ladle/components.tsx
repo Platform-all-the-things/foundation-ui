@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { GlobalProvider } from "@ladle/react";
-import "../src/styles/themes/bpAlike.css";
-import "../src/styles/themes/shellAlike.css";
+import "../src/styles/themes/themeA.css";
+import "../src/styles/themes/themeB.css";
 import "../src/styles/tokens.css";
 import {
   applyDensity,
@@ -33,12 +33,12 @@ export const Provider: GlobalProvider = ({ children }) => {
         <div className="fui-ladle-bar-left">
           <span className="fui-ladle-bar-title">foundation-ui</span>
           <span className="fui-ladle-bar-sub">
-            Energy Operations Design System · {activeDef.tagline}
+            Platform UI Design System · {activeDef.tagline}
           </span>
         </div>
 
         <div className="fui-ladle-controls">
-          <div className="fui-ladle-segmented" role="group" aria-label="Select brand theme">
+          <div className="fui-ladle-segmented" role="group" aria-label="Select theme">
             {THEMES.map((item) => (
               <button
                 key={item.id}

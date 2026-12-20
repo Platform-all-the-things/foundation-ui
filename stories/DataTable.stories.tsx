@@ -3,24 +3,24 @@ import type { Story } from "@ladle/react";
 import { Badge, DataTable } from "../src";
 import { DocFrame } from "./DocFrame";
 
-interface TerminalAllocation {
+interface OrderQueueRow {
   id: string;
-  terminal: string;
-  grade: string;
-  vessel: string;
-  volumeBbl: string;
-  exposureUsd: string;
+  hub: string;
+  item: string;
+  customer: string;
+  quantity: string;
+  valueUsd: string;
   status: "Cleared" | "Credit Hold" | "Escalate";
 }
 
-const ROWS: TerminalAllocation[] = [
-  { id: "TRM-101", terminal: "Rotterdam Europort", grade: "VLSFO 0.5%", vessel: "MV North Star", volumeBbl: "9,200 bbl", exposureUsd: "$842,000", status: "Cleared" },
-  { id: "TRM-102", terminal: "Jurong Island Jetty 4", grade: "Marine Gasoil", vessel: "MT Pacific Crest", volumeBbl: "4,650 bbl", exposureUsd: "$496,000", status: "Credit Hold" },
-  { id: "TRM-103", terminal: "Houston Ship Channel", grade: "Jet A-1", vessel: "Pipeline Batch 44", volumeBbl: "16,800 bbl", exposureUsd: "$1,680,000", status: "Escalate" },
-  { id: "TRM-104", terminal: "Fujairah Anchorage", grade: "HSFO 3.5%", vessel: "MT Horizon Bay", volumeBbl: "11,400 bbl", exposureUsd: "$710,000", status: "Cleared" },
+const ROWS: OrderQueueRow[] = [
+  { id: "SO-5001", hub: "Hub West", item: "Alloy Valve Kit", customer: "Northwind Fabrication", quantity: "145 units", valueUsd: "$30,000", status: "Cleared" },
+  { id: "SO-5002", hub: "Hub Central", item: "Industrial Seal Pack", customer: "Tailspin Components", quantity: "80 units", valueUsd: "$18,000", status: "Credit Hold" },
+  { id: "SO-5003", hub: "Hub North", item: "Control Manifold", customer: "Woodgrove Hydraulics", quantity: "36 units", valueUsd: "$9,000", status: "Escalate" },
+  { id: "SO-5004", hub: "Hub East", item: "Woven Filter Mesh", customer: "Fabrikam Textiles", quantity: "210 units", valueUsd: "$12,000", status: "Cleared" },
 ];
 
-export const TerminalAllocations: Story = () => {
+export const OrderAllocations: Story = () => {
   const [selected, setSelected] = useState(ROWS[1].id);
 
   return (
@@ -31,21 +31,21 @@ export const TerminalAllocations: Story = () => {
       tag="Keyboard Navigable"
     >
       <DataTable
-        caption="Terminal fuel allocations and credit hold status"
+        caption="Order allocations and credit hold status"
         rows={ROWS}
         rowKey={(r) => r.id}
         selectedKey={selected}
         onSelectRow={(r) => setSelected(r.id)}
         columns={[
-          { key: "id", header: "Allocation ID", mono: true, render: (r) => r.id },
-          { key: "terminal", header: "Terminal", render: (r) => <strong>{r.terminal}</strong> },
-          { key: "grade", header: "Product Grade", render: (r) => r.grade },
-          { key: "vessel", header: "Vessel / Batch", render: (r) => r.vessel },
-          { key: "volume", header: "Volume", align: "right", mono: true, render: (r) => r.volumeBbl },
-          { key: "exposure", header: "Exposure", align: "right", mono: true, render: (r) => <strong>{r.exposureUsd}</strong> },
+          { key: "id", header: "Order ID", mono: true, render: (r) => r.id },
+          { key: "hub", header: "Hub", render: (r) => <strong>{r.hub}</strong> },
+          { key: "item", header: "Item", render: (r) => r.item },
+          { key: "customer", header: "Customer", render: (r) => r.customer },
+          { key: "quantity", header: "Quantity", align: "right", mono: true, render: (r) => r.quantity },
+          { key: "value", header: "Value", align: "right", mono: true, render: (r) => <strong>{r.valueUsd}</strong> },
           {
             key: "status",
-            header: "Clearance",
+            header: "Status",
             render: (r) => (
               <Badge
                 dot

@@ -1,7 +1,7 @@
 /** @type {import('@ladle/react').UserConfig} */
 export default {
   stories: "stories/**/*.stories.{ts,tsx}",
-  defaultStory: "app-shell--hold-desk-workspace",
+  defaultStory: "workspace--hold-desk-wireframe",
   addons: {
     a11y: {
       enabled: true,

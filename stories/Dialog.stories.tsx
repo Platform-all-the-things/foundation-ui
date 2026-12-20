@@ -14,18 +14,18 @@ export const ReleaseConfirmation: Story = () => {
     >
       <div className="fui-doc-card">
         <p style={{ margin: 0, fontSize: 13, color: "var(--fui-text-secondary)" }}>
-          Click below to preview the human-in-the-loop terminal lifting approval confirmation dialog.
+          Click below to preview the human-in-the-loop order hold approval confirmation dialog.
         </p>
         <div>
           <Button variant="approve" onClick={() => setOpen(true)}>
-            Open Lifting Approval Dialog
+            Open Hold Approval Dialog
           </Button>
         </div>
       </div>
 
       <Dialog
         open={open}
-        title="Confirm Terminal Lifting Release"
+        title="Confirm Hold Release Approval"
         description="Confirming transmits a binding release instruction to the ERP under your verified identity."
         onClose={() => setOpen(false)}
         footer={
@@ -34,16 +34,16 @@ export const ReleaseConfirmation: Story = () => {
               Cancel
             </Button>
             <Button variant="approve" onClick={() => setOpen(false)}>
-              Confirm &amp; Release Lifting
+              Confirm &amp; Release Hold
             </Button>
           </>
         }
       >
         <FactGrid
           items={[
-            { label: "Hold", value: "H-4101", mono: true },
-            { label: "Terminal", value: "Rotterdam Europort" },
-            { label: "Cargo Value", value: "$842,000", mono: true, emphasis: true },
+            { label: "Hold", value: "H-2001", mono: true },
+            { label: "Hub", value: "Hub West" },
+            { label: "Order Value", value: "$30,000", mono: true, emphasis: true },
             { label: "Approver", value: "k.brennan", mono: true },
           ]}
         />
