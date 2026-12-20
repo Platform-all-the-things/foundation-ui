@@ -1,0 +1,21 @@
+# Documented Trivy vulnerability ignore list for foundation-ui (capability 3.4 / S4.4).
+# Policy enforced by scripts/validate_trivyignore.py:
+#   - Every entry must specify id, paths (scoped, never a blanket ignore), expired_at (YYYY-MM-DD, <= 180 days),
+#     and a non-empty statement explaining why the finding is unreachable or mitigated.
+vulnerabilities:
+  - id: CVE-2026-104848
+    paths:
+      - package-lock.json
+    expired_at: 2027-03-20
+    statement: >-
+      tinypool is a transitive vitest test-runner devDependency in foundation-ui; it is executed
+      only during local/CI unit tests and is never bundled into the published dist/ library or
+      shipped to downstream frontends. Tracked for vitest upgrade within the 90-day exception window.
+  - id: CVE-2026-104849
+    paths:
+      - package-lock.json
+    expired_at: 2027-03-20
+    statement: >-
+      tinypool is a transitive vitest test-runner devDependency in foundation-ui; it is executed
+      only during local/CI unit tests and is never bundled into the published dist/ library or
+      shipped to downstream frontends. Tracked for vitest upgrade within the 90-day exception window.
