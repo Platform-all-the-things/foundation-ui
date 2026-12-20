@@ -1,0 +1,51 @@
+/* Canopy theme: fresh botanical operational workspace. Also serves as default :root fallback. */
+:root,
+[data-theme="canopy"] {
+  --fui-surface-canvas: #f3f7f4;
+  --fui-surface-card: #ffffff;
+  --fui-surface-subtle: #f7faf8;
+  --fui-surface-hover: #eaf2ed;
+  --fui-surface-selected: #e6f4ef;
+
+  --fui-border-subtle: #d9e4dd;
+  --fui-border-strong: #b9ccc0;
+  --fui-border-selected: #0f6b5c;
+
+  --fui-text-primary: #0f241d;
+  --fui-text-secondary: #2c463d;
+  --fui-text-muted: #4b655b;
+
+  --fui-brand-primary: #0f6b5c;
+  --fui-brand-primary-hover: #0b5246;
+  --fui-brand-tint: #e6f4ef;
+  --fui-brand-border: #99d5c6;
+  --fui-brand-text: #0b5246;
+  --fui-focus-ring: #0f766e;
+
+  --fui-status-approve-bg: #047857;
+  --fui-status-approve-hover: #065f46;
+  --fui-status-approve-tint: #ecfdf5;
+  --fui-status-approve-border: #86efac;
+  --fui-status-approve-text: #065f46;
+
+  --fui-status-reject-bg: #b91c1c;
+  --fui-status-reject-hover: #991b1b;
+  --fui-status-reject-tint: #fef2f2;
+  --fui-status-reject-border: #fca5a5;
+  --fui-status-reject-text: #991b1b;
+
+  --fui-status-warn-tint: #fffbeb;
+  --fui-status-warn-border: #fcd34d;
+  --fui-status-warn-text: #92400e;
+
+  --fui-status-info-tint: #ecfeff;
+  --fui-status-info-border: #a5f3fc;
+  --fui-status-info-text: #155e75;
+
+  --fui-radius-sm: 6px;
+  --fui-radius-md: 10px;
+  --fui-radius-lg: 14px;
+
+  --fui-shadow-sm: 0 1px 2px rgba(15, 36, 29, 0.06);
+  --fui-shadow-md: 0 14px 34px rgba(15, 36, 29, 0.16);
+}
