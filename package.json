@@ -12,8 +12,8 @@
       "import": "./dist/index.js"
     },
     "./styles.css": "./dist/styles.css",
-    "./themes/canopy.css": "./dist/themes/canopy.css",
-    "./themes/coral.css": "./dist/themes/coral.css"
+    "./themes/bpAlike.css": "./dist/themes/bpAlike.css",
+    "./themes/shellAlike.css": "./dist/themes/shellAlike.css"
   },
   "files": [
     "dist"

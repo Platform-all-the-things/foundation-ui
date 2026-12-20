@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
+import { Badge, type BadgeTone } from "./Badge";
 
 export interface FactItem {
   label: string;
   value: ReactNode;
   sublabel?: ReactNode;
+  badge?: { label: string; tone?: BadgeTone };
   mono?: boolean;
   emphasis?: boolean;
 }
@@ -20,7 +22,12 @@ export function FactGrid({ items, className }: FactGridProps) {
     <dl className={classes}>
       {items.map((item) => (
         <div key={item.label} className="fui-fact-card">
-          <dt className="fui-fact-label">{item.label}</dt>
+          <dt className="fui-fact-top">
+            <span className="fui-fact-label">{item.label}</span>
+            {item.badge && (
+              <Badge tone={item.badge.tone ?? "neutral"}>{item.badge.label}</Badge>
+            )}
+          </dt>
           <dd className="fui-fact-value">
             <span
               className={[

@@ -1,22 +1,32 @@
 import type { Story } from "@ladle/react";
 import { Callout } from "../src";
+import { DocFrame } from "./DocFrame";
 
-export const Tones: Story = () => (
-  <div style={{ display: "flex", flexDirection: "column", gap: 12, maxWidth: 640 }}>
-    <Callout tone="neutral" title="Recommendation rejected — hold remains open" meta="Dec 19, 2026">
-      Decided by <strong className="fui-mono">kb</strong> · Note: Awaiting wire confirmation.
-    </Callout>
-    <Callout tone="info" title="Runtime configuration active">
-      Stage and theme are loaded from <code className="fui-mono">/config.json</code> at startup.
-    </Callout>
-    <Callout tone="success" title="Approved and released in ERP" meta="Dec 19, 2026">
-      Hold <span className="fui-mono">H-2001</span> released under identity <strong className="fui-mono">kb</strong>.
-    </Callout>
-    <Callout tone="warning" title="Override notice">
-      The agent recommended Keep Hold. Approving requires an explicit justification note.
-    </Callout>
-    <Callout tone="danger" title="Approver identity missing">
-      Requests without <code className="fui-mono">x-forwarded-user</code> are rejected with HTTP 401.
-    </Callout>
-  </div>
+export const OperationalCallouts: Story = () => (
+  <DocFrame
+    category="Components / Feedback"
+    title="Callout"
+    lead="Structured feedback banners with semantic left rails and automatic ARIA alert/status roles."
+  >
+    <div className="fui-doc-card">
+      <Callout tone="success" title="Lifting cleared in ERP" meta="Dec 19, 2026 · 14:22 UTC">
+        Hold <span className="fui-mono">H-4101</span> for Rotterdam Europort released under approver{" "}
+        <strong className="fui-mono">k.brennan</strong>.
+      </Callout>
+      <Callout tone="warning" title="Override justification required">
+        The credit agent recommended Keep Hold due to overdue invoices. Approving will release gantry
+        loading and requires a written rationale.
+      </Callout>
+      <Callout tone="danger" title="Missing approver identity header">
+        Requests without <code className="fui-mono">x-forwarded-user</code> are rejected with HTTP 401.
+      </Callout>
+      <Callout tone="info" title="Runtime theme &amp; stage config">
+        Operator theme (<code className="fui-mono">bpAlike</code> / <code className="fui-mono">shellAlike</code>)
+        is injected from <code className="fui-mono">/config.json</code> at container start.
+      </Callout>
+      <Callout tone="neutral" title="Recommendation rejected — hold remains active" meta="Dec 19, 2026 · 14:15 UTC">
+        Decided by <strong className="fui-mono">k.brennan</strong> · Note: Waiting for SWIFT wire settlement confirmation.
+      </Callout>
+    </div>
+  </DocFrame>
 );

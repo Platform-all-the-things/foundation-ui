@@ -38,9 +38,15 @@ export function AuditTimeline({
     <ol className={classes}>
       {items.map((item) => (
         <li key={item.id} className="fui-timeline-item">
+          <span
+            className={`fui-timeline-node fui-timeline-node-${item.badgeTone}`}
+            aria-hidden="true"
+          />
           <div className="fui-timeline-head">
             <div className="fui-timeline-tags">
-              <Badge tone={item.badgeTone}>{item.badgeLabel}</Badge>
+              <Badge tone={item.badgeTone} dot>
+                {item.badgeLabel}
+              </Badge>
               {onSelectSubject ? (
                 <button
                   type="button"

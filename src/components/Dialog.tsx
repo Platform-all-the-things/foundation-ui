@@ -69,13 +69,14 @@ export function Dialog({
           </Button>
         </div>
 
-        {description && (
-          <p id={descriptionId} className="fui-dialog-description">
-            {description}
-          </p>
-        )}
-
-        <div>{children}</div>
+        <div className="fui-dialog-body">
+          {description && (
+            <p id={descriptionId} className="fui-dialog-description">
+              {description}
+            </p>
+          )}
+          {children}
+        </div>
 
         {footer && <div className="fui-dialog-footer">{footer}</div>}
       </div>

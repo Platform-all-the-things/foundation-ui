@@ -6,12 +6,15 @@ export type BadgeSize = "sm" | "md";
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   tone?: BadgeTone;
   size?: BadgeSize;
+  dot?: boolean;
 }
 
 export function Badge({
   tone = "neutral",
   size = "sm",
+  dot = false,
   className,
+  children,
   ...props
 }: BadgeProps) {
   const sizeClass = size === "md" ? "fui-badge-md" : "";
@@ -19,5 +22,10 @@ export function Badge({
     .filter(Boolean)
     .join(" ");
 
-  return <span className={classes} {...props} />;
+  return (
+    <span className={classes} {...props}>
+      {dot && <span className="fui-badge-dot" aria-hidden="true" />}
+      {children}
+    </span>
+  );
 }

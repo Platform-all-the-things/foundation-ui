@@ -1,15 +1,46 @@
 import type { Story } from "@ladle/react";
 import { FactGrid } from "../src";
+import { DocFrame } from "./DocFrame";
 
-export const HoldFacts: Story = () => (
-  <div style={{ maxWidth: 760 }}>
-    <FactGrid
-      items={[
-        { label: "Customer", value: "Northwind Fabrication", sublabel: "C-1001" },
-        { label: "Order Amount", value: "$30,000", mono: true, emphasis: true },
-        { label: "Age", value: "2d 15h", sublabel: "Dec 17, 2026, 08:10 UTC", mono: true },
-        { label: "Status", value: "Awaiting Decision" },
-      ]}
-    />
-  </div>
+export const OperationalMetrics: Story = () => (
+  <DocFrame
+    category="Components / Metrics"
+    title="FactGrid"
+    lead="Structured KPI and operational metadata strip with tabular numeric alignment and optional semantic badges."
+  >
+    <div className="fui-doc-card">
+      <FactGrid
+        items={[
+          {
+            label: "Counterparty",
+            value: "Northwind Marine Bunkers",
+            sublabel: "C-1001 · Risk Tier B",
+            badge: { label: "LC Backed", tone: "success" },
+          },
+          {
+            label: "Cargo Exposure",
+            value: "$842,000",
+            sublabel: "1,450 MT VLSFO 0.5%",
+            mono: true,
+            emphasis: true,
+          },
+          {
+            label: "Berth Laycan",
+            value: "14h 20m",
+            sublabel: "Rotterdam Europort · Jetty 2",
+            badge: { label: "SLA Watch", tone: "warning" },
+            mono: true,
+            emphasis: true,
+          },
+          {
+            label: "Projected Utilization",
+            value: "86.4%",
+            sublabel: "$2.16M / $2.50M facility",
+            mono: true,
+            emphasis: true,
+          },
+        ]}
+      />
+    </div>
+  </DocFrame>
 );

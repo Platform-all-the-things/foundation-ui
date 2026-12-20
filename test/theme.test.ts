@@ -1,28 +1,38 @@
 import { describe, expect, it } from "vitest";
-import { applyTheme, DEFAULT_THEME, isThemeId, normalizeTheme, THEMES } from "../src/theme";
+import {
+  applyDensity,
+  applyTheme,
+  DEFAULT_THEME,
+  isThemeId,
+  normalizeTheme,
+  THEMES,
+} from "../src/theme";
 
 describe("theme helpers", () => {
-  it("exposes canopy and coral living themes with canopy default", () => {
-    expect(DEFAULT_THEME).toBe("canopy");
-    expect(THEMES.map((item) => item.id)).toEqual(["canopy", "coral"]);
+  it("exposes bpAlike and shellAlike themes with bpAlike default", () => {
+    expect(DEFAULT_THEME).toBe("bpAlike");
+    expect(THEMES.map((item) => item.id)).toEqual(["bpAlike", "shellAlike"]);
   });
 
   it("normalizes unknown or mixed-case theme names safely", () => {
-    expect(isThemeId("canopy")).toBe(true);
-    expect(isThemeId("CORAL")).toBe(true);
+    expect(isThemeId("bpAlike")).toBe(true);
+    expect(isThemeId("SHELLALIKE")).toBe(true);
     expect(isThemeId("unknown")).toBe(false);
 
-    expect(normalizeTheme("  Coral ")).toBe("coral");
-    expect(normalizeTheme("invalid")).toBe("canopy");
-    expect(normalizeTheme(undefined, "coral")).toBe("coral");
+    expect(normalizeTheme("  shellalike ")).toBe("shellAlike");
+    expect(normalizeTheme("invalid")).toBe("bpAlike");
+    expect(normalizeTheme(undefined, "shellAlike")).toBe("shellAlike");
   });
 
-  it("applies resolved data-theme attribute to target root element", () => {
+  it("applies resolved data-theme and data-density attributes to target element", () => {
     const el = document.createElement("div");
-    expect(applyTheme("coral", el)).toBe("coral");
-    expect(el.dataset.theme).toBe("coral");
+    expect(applyTheme("shellAlike", el)).toBe("shellAlike");
+    expect(el.dataset.theme).toBe("shellAlike");
 
-    expect(applyTheme("not-a-theme", el)).toBe("canopy");
-    expect(el.dataset.theme).toBe("canopy");
+    expect(applyTheme("not-a-theme", el)).toBe("bpAlike");
+    expect(el.dataset.theme).toBe("bpAlike");
+
+    expect(applyDensity("compact", el)).toBe("compact");
+    expect(el.dataset.density).toBe("compact");
   });
 });

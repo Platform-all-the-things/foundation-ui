@@ -1,44 +1,55 @@
-export type ThemeId = "canopy" | "coral";
+export type ThemeId = "bpAlike" | "shellAlike";
+export type DensityId = "comfortable" | "compact";
 
 export interface ThemeDefinition {
   id: ThemeId;
   label: string;
+  tagline: string;
   description: string;
-  swatch: string;
+  swatchPrimary: string;
+  swatchAccent: string;
 }
 
-export const DEFAULT_THEME: ThemeId = "canopy";
+export const DEFAULT_THEME: ThemeId = "bpAlike";
+export const DEFAULT_DENSITY: DensityId = "comfortable";
 
 export const THEMES: readonly ThemeDefinition[] = [
   {
-    id: "canopy",
-    label: "Canopy",
-    description: "Fresh botanical operational workspace with deep forest-teal accents.",
-    swatch: "#0f6b5c",
+    id: "bpAlike",
+    label: "bpAlike",
+    tagline: "Energy Emerald & Helios Gold",
+    description:
+      "High-precision operational workspace anchored in deep energy emerald with solar gold accents and cool technical surfaces.",
+    swatchPrimary: "#007a33",
+    swatchAccent: "#eab308",
   },
   {
-    id: "coral",
-    label: "Coral",
-    description: "Warm living-reef workspace with coral-terracotta accents and sunlit ivory surfaces.",
-    swatch: "#c2410c",
+    id: "shellAlike",
+    label: "shellAlike",
+    tagline: "Signal Crimson & Pecten Gold",
+    description:
+      "Bold downstream industrial workspace anchored in signal crimson with golden highlights and warm mineral surfaces.",
+    swatchPrimary: "#c8102e",
+    swatchAccent: "#f5c400",
   },
 ] as const;
 
-const THEME_IDS = new Set<string>(THEMES.map((item) => item.id));
+const THEME_LOOKUP = new Map<string, ThemeId>(
+  THEMES.map((item) => [item.id.toLowerCase(), item.id]),
+);
 
 export function isThemeId(value: unknown): value is ThemeId {
-  return typeof value === "string" && THEME_IDS.has(value.trim().toLowerCase());
+  return typeof value === "string" && THEME_LOOKUP.has(value.trim().toLowerCase());
 }
 
 export function normalizeTheme(value: unknown, fallback: ThemeId = DEFAULT_THEME): ThemeId {
   if (typeof value !== "string") return fallback;
-  const candidate = value.trim().toLowerCase();
-  return THEME_IDS.has(candidate) ? (candidate as ThemeId) : fallback;
+  return THEME_LOOKUP.get(value.trim().toLowerCase()) ?? fallback;
 }
 
 /**
  * Applies the selected theme via data-theme on the target root element (default: <html>).
- * Designed for runtime /config.json theme selection without rebuilding images.
+ * Supports runtime /config.json theme selection without rebuilding container images.
  */
 export function applyTheme(
   theme: unknown,
@@ -49,4 +60,14 @@ export function applyTheme(
     target.dataset.theme = resolved;
   }
   return resolved;
+}
+
+export function applyDensity(
+  density: DensityId,
+  target: HTMLElement | null = typeof document !== "undefined" ? document.documentElement : null,
+): DensityId {
+  if (target) {
+    target.dataset.density = density;
+  }
+  return density;
 }

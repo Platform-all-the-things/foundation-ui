@@ -1,9 +1,17 @@
-import "./styles/themes/canopy.css";
-import "./styles/themes/coral.css";
+import "./styles/themes/bpAlike.css";
+import "./styles/themes/shellAlike.css";
 import "./styles/tokens.css";
 
-export { applyTheme, DEFAULT_THEME, isThemeId, normalizeTheme, THEMES } from "./theme";
-export type { ThemeDefinition, ThemeId } from "./theme";
+export {
+  applyDensity,
+  applyTheme,
+  DEFAULT_DENSITY,
+  DEFAULT_THEME,
+  isThemeId,
+  normalizeTheme,
+  THEMES,
+} from "./theme";
+export type { DensityId, ThemeDefinition, ThemeId } from "./theme";
 
 export { AppHeader } from "./components/AppHeader";
 export type { AppHeaderProps } from "./components/AppHeader";
@@ -20,6 +28,9 @@ export type { ButtonProps, ButtonSize, ButtonVariant } from "./components/Button
 export { Callout } from "./components/Callout";
 export type { CalloutProps, CalloutTone } from "./components/Callout";
 
+export { DataTable } from "./components/DataTable";
+export type { DataTableColumn, DataTableProps } from "./components/DataTable";
+
 export { Dialog } from "./components/Dialog";
 export type { DialogProps } from "./components/Dialog";
 
@@ -28,3 +39,6 @@ export type { FactGridProps, FactItem } from "./components/FactGrid";
 
 export { StateBox } from "./components/StateBox";
 export type { StateBoxProps, StateBoxVariant } from "./components/StateBox";
+
+export { Tabs } from "./components/Tabs";
+export type { TabItem, TabsProps } from "./components/Tabs";

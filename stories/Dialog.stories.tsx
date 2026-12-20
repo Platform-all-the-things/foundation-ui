@@ -1,19 +1,32 @@
 import { useState } from "react";
 import type { Story } from "@ladle/react";
 import { Button, Callout, Dialog, FactGrid } from "../src";
+import { DocFrame } from "./DocFrame";
 
-export const ConfirmationModal: Story = () => {
-  const [open, setOpen] = useState(true);
+export const ReleaseConfirmation: Story = () => {
+  const [open, setOpen] = useState(false);
 
   return (
-    <div>
-      <Button variant="approve" onClick={() => setOpen(true)}>
-        Open Approval Confirmation
-      </Button>
+    <DocFrame
+      category="Components / Overlays"
+      title="Dialog"
+      lead="Accessible confirmation modal with Escape and backdrop dismissal, structured summary body, and protected approval footer."
+    >
+      <div className="fui-doc-card">
+        <p style={{ margin: 0, fontSize: 13, color: "var(--fui-text-secondary)" }}>
+          Click below to preview the human-in-the-loop terminal lifting approval confirmation dialog.
+        </p>
+        <div>
+          <Button variant="approve" onClick={() => setOpen(true)}>
+            Open Lifting Approval Dialog
+          </Button>
+        </div>
+      </div>
+
       <Dialog
         open={open}
-        title="Confirm Hold Release Approval"
-        description="Confirming sends a release instruction to the ERP under your identity."
+        title="Confirm Terminal Lifting Release"
+        description="Confirming transmits a binding release instruction to the ERP under your verified identity."
         onClose={() => setOpen(false)}
         footer={
           <>
@@ -21,25 +34,23 @@ export const ConfirmationModal: Story = () => {
               Cancel
             </Button>
             <Button variant="approve" onClick={() => setOpen(false)}>
-              Confirm &amp; Release Hold
+              Confirm &amp; Release Lifting
             </Button>
           </>
         }
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          <FactGrid
-            items={[
-              { label: "Hold", value: "H-2001", mono: true },
-              { label: "Order", value: "SO-5001", mono: true },
-              { label: "Amount", value: "$30,000", mono: true, emphasis: true },
-              { label: "Approver", value: "kb", mono: true },
-            ]}
-          />
-          <Callout tone="info">
-            Approver identity is sent via <code className="fui-mono">x-forwarded-user</code>.
-          </Callout>
-        </div>
+        <FactGrid
+          items={[
+            { label: "Hold", value: "H-4101", mono: true },
+            { label: "Terminal", value: "Rotterdam Europort" },
+            { label: "Cargo Value", value: "$842,000", mono: true, emphasis: true },
+            { label: "Approver", value: "k.brennan", mono: true },
+          ]}
+        />
+        <Callout tone="info">
+          Identity is forwarded via <code className="fui-mono">x-forwarded-user: k.brennan</code>.
+        </Callout>
       </Dialog>
-    </div>
+    </DocFrame>
   );
 };
