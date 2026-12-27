@@ -62,12 +62,21 @@ export function applyTheme(
   return resolved;
 }
 
+const DENSITY_LOOKUP = new Map<string, DensityId>([
+  ["comfortable", "comfortable"],
+  ["compact", "compact"],
+]);
+
 export function applyDensity(
-  density: DensityId,
+  density: unknown,
   target: HTMLElement | null = typeof document !== "undefined" ? document.documentElement : null,
 ): DensityId {
+  const resolved =
+    typeof density === "string"
+      ? (DENSITY_LOOKUP.get(density.trim().toLowerCase()) ?? DEFAULT_DENSITY)
+      : DEFAULT_DENSITY;
   if (target) {
-    target.dataset.density = density;
+    target.dataset.density = resolved;
   }
-  return density;
+  return resolved;
 }

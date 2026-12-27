@@ -31,6 +31,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Platform-all-the-things/governance-org
+          ref: 7ea75558dd65033df3e470bb151c9920c6652750
           path: .governance
           persist-credentials: false
       - name: Forbidden terms, secret scan, licence
