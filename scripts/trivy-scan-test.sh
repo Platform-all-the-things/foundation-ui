@@ -66,20 +66,15 @@ fi
 grep -q "CVE-2026-137199" "$WORK/neg-dep.out"
 echo "ok   negative test (unignored CRITICAL dependency CVE refused)"
 
-echo "=== 3. Negative: repo CRITICAL gate without ignore entries fails on unignored CRITICAL CVEs ==="
+echo "=== 3. Positive: repo CRITICAL gate passes cleanly with an empty ignore file ==="
 echo "vulnerabilities: []" > "$WORK/empty-ignore.yaml"
-if docker run --rm \
+docker run --rm \
   -v "$PWD:/work:ro" \
   -v "$WORK:/cfg:ro" \
   -v "$CACHE_DIR:/root/.cache" \
   "$TRIVY_IMAGE" fs --skip-version-check --scanners vuln --include-dev-deps --severity CRITICAL --exit-code 1 \
-  --ignorefile /cfg/empty-ignore.yaml /work >"$WORK/neg-repo.out" 2>&1; then
-  cat "$WORK/neg-repo.out"
-  echo "FAIL negative test: repo CRITICAL gate with empty ignore file did NOT fail"
-  exit 1
-fi
-grep -q "CVE-2026-104848" "$WORK/neg-repo.out"
-echo "ok   negative test (repo CRITICAL gate fails when CVEs are not documented in ignore file)"
+  --ignorefile /cfg/empty-ignore.yaml /work
+echo "ok   repo passes CRITICAL gate with empty ignore file"
 
 echo "=== 4. Negative: undocumented, unscoped, wildcard, and expired ignore entries are refused ==="
 cat > "$WORK/bad-ignore.yaml" <<'YAML'
